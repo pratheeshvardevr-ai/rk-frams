@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#F2A516">
+    <meta name="description" content="Sun-kissed mangoes hand-picked daily from R.K Farms. Order fresh organic mangoes delivered to your door.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="R.K Farms">
+    <title>R.K Farms — Fresh Mangoes Delivered to Your Door</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#FBF6EA'/><path d='M20 10 C16 10 14 14 14 18 C14 22 16 24 20 24 C24 24 26 20 26 16 C26 12 24 10 20 10 Z' fill='#F2A516'/><path d='M19 11 C17 11 16 13 16 16 C16 19 17 21 20 21 C23 21 24 18 24 15 C24 12 21 11 19 11 Z' fill='#EA580C' opacity='0.35'/><path d='M22 6 C24 6 25 8 24 10 C23 12 21 10 22 8 Z' fill='#1F5C3A'/><path d='M22 7 C23 7 24 8.5 23 10 C22 11.5 20.5 10 22 8 Z' fill='#15803D' opacity='0.5'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#FBF6EA'/><path d='M20 10 C16 10 14 14 14 18 C14 22 16 24 20 24 C24 24 26 20 26 16 C26 12 24 10 20 10 Z' fill='#F2A516'/><path d='M19 11 C17 11 16 13 16 16 C16 19 17 21 20 21 C23 21 24 18 24 15 C24 12 21 11 19 11 Z' fill='#EA580C' opacity='0.35'/><path d='M22 6 C24 6 25 8 24 10 C23 12 21 10 22 8 Z' fill='#1F5C3A'/><path d='M22 7 C23 7 24 8.5 23 10 C22 11.5 20.5 10 22 8 Z' fill='#15803D' opacity='0.5'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* ========================================
+   R.K Farms — Design System
+   ======================================== */
+
+:root {
+    /* Colors */
+    --color-cream: #FBF6EA;
+    --color-cream-dark: #F3E8D2;
+    --color-amber: #F2A516;
+    --color-amber-dark: #C97D10;
+    --color-green: #1F5C3A;
+    --color-green-dark: #16442B;
+    --color-brown: #3E2C22;
+    --color-brown-light: #5A4437;
+    --color-white: #FFFFFF;
+    --color-text: #3E2C22;
+    --color-text-muted: #6B5A4E;
+    --color-border: #E8DCC7;
+    --color-shadow: rgba(62, 44, 34, 0.08);
+    --color-shadow-strong: rgba(62, 44, 34, 0.16);
+
+    /* Typography */
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Spacing */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 4rem;
+    --space-8: 6rem;
+
+    /* Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-cream);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--color-green);
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-green);
+    color: var(--color-white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    z-index: 9999;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ===== Utilities ===== */
+.container {
+    width: 100%;
+    max-width: 1080px;
+    padding: 0 var(--space-3);
+    margin: 0 auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.center {
+    text-align: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--color-amber);
+    color: var(--color-white);
+    padding: 0.9rem 1.75rem;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    background: var(--color-amber-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--color-shadow-strong);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-green);
+    border: 2px solid var(--color-green);
+    padding: 0.85rem 1.75rem;
+    font-size: 1rem;
+}
+
+.btn-outline:hover {
+    background: var(--color-green);
+    color: var(--color-white);
+}
+
+.btn-call {
+    background: var(--color-green);
+    color: var(--color-white);
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.btn-call:hover {
+    background: var(--color-green-dark);
+}
+
+.small {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* ===== Header ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 246, 234, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem var(--space-3);
+    gap: var(--space-3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    font-size: 1.75rem;
+}
+
+.logo-name {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-green);
+    letter-spacing: -0.5px;
+}
+
+.logo-tag {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-amber-dark);
+    font-weight: 600;
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--space-3);
+    list-style: none;
+}
+
+.nav-list a {
+    font-weight: 500;
+    color: var(--color-brown);
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-md);
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    color: var(--color-green);
+    background: var(--color-cream-dark);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.btn-menu {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-brown);
+    font-size: 1.4rem;
+    padding: 0.55rem;
+    border-radius: var(--radius-md);
+}
+
+/* Mobile menu */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(62, 44, 34, 0.4);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+}
+
+.mobile-menu-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mobile-menu-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 80vw;
+    background: var(--color-white);
+    padding: var(--space-4) var(--space-3);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    box-shadow: -10px 0 30px var(--color-shadow-strong);
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-menu-overlay.visible .mobile-menu-panel {
+    transform: translateX(0);
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--color-brown);
+    align-self: flex-end;
+    padding: 0.4rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.mobile-nav-list {
+    list-style: none;
+    margin-top: var(--space-4);
+    flex: 1;
+}
+
+.mobile-nav-list li {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-nav-list a {
+    display: block;
+    padding: 1rem 0;
+    color: var(--color-brown);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.mobile-nav-list a:hover {
+    color: var(--color-green);
+}
+
+.mobile-call {
+    margin-top: var(--space-3);
+    padding: 0.9rem;
+    background: var(--color-amber);
+    color: var(--color-white);
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 6px 16px var(--color-shadow);
+}
+
+/* ===== Hero ===== */
+.hero {
+    padding: var(--space-6) 0 var(--space-8);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+}
+
+.hero-kicker {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-amber-dark);
+    margin-bottom: var(--space-2);
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-brown);
+    margin-bottom: var(--space-3);
+}
+
+.hero-lede {
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.btn-call-hero {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero-trust {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-white);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.trust-icon {
+    font-size: 1.1rem;
+}
+
+/* Hero visual (CSS illustration) */
+.hero-visual {
+    position: relative;
+}
+
+.hero-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px var(--color-shadow-strong);
+    border: 4px solid var(--color-white);
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 40%, #D97706 100%);
+}
+
+.mango-fruit {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, #FB923C, #EA580C);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: inset -4px -4px 12px rgba(0,0,0,0.15);
+}
+
+.mango-fruit.large {
+    width: 150px;
+    height: 180px;
+    top: 90px;
+    left: 60px;
+    transform: rotate(-15deg);
+}
+
+.mango-fruit.medium {
+    width: 100px;
+    height: 120px;
+    top: 230px;
+    left: 130px;
+    transform: rotate(10deg);
+}
+
+.mango-fruit.small {
+    width: 70px;
+    height: 85px;
+    top: 330px;
+    left: 20px;
+    transform: rotate(-25deg);
+}
+
+.mango-leaf {
+    position: absolute;
+    background: linear-gradient(135deg, #15803d, #166534);
+    border-radius: 50% 50% 0% 100% / 60% 40% 60% 40%;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.mango-leaf.top {
+    width: 40px;
+    height: 110px;
+    top: -20px;
+    left: 130px;
+    transform: rotate(20deg);
+}
+
+.mango-leaf.right {
+    width: 50px;
+    height: 140px;
+    top: 150px;
+    right: -10px;
+    transform: rotate(-30deg);
+}
+
+.mango-leaf.bottom {
+    width: 45px;
+    height: 100px;
+    bottom: -10px;
+    left: 180px;
+    transform: rotate(45deg);
+}
+
+.hero-badge {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-white);
+    border: 2px solid var(--color-amber);
+    color: var(--color-brown);
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 25px var(--color-shadow-strong);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ===== Sections ===== */
+.section {
+    padding: var(--space-8) 0;
+}
+
+.bg-alt {
+    background: var(--color-cream-dark);
+}
+
+.section-header {
+    margin-bottom: var(--space-5);
+}
+
+.section-header.center {
+    text-align: center;
+}
+
+.section-kicker {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-amber-dark);
+    margin-bottom: var(--space-2);
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+    font-weight: 700;
+    color: var(--color-brown);
+    margin-bottom: var(--space-2);
+    line-height: 1.25;
+}
+
+.section-desc {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ===== Varieties ===== */
+.variety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-4);
+}
+
+.variety-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    display: flex;
+    flex-direction: column;
+}
+
+.variety-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--color-shadow-strong);
+}
+
+.variety-badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    background: var(--color-green);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 12px rgba(31, 92, 58, 0.3);
+}
+
+.variety-image-wrap {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: var(--color-cream-dark);
+}
+
+.variety-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(135deg, #FDE68A, #F59E0B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.variety-content {
+    padding: var(--space-3) var(--space-4);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.variety-content h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-brown);
+}
+
+.variety-content p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.variety-price {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-amber-dark);
+    margin-top: auto;
+}
+
+.variety-order {
+    margin-top: var(--space-3);
+}
+
+/* ===== Steps ===== */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+}
+
+.step-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--color-amber);
+    color: var(--color-white);
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: var(--space-3);
+}
+
+.step-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-brown);
+    margin-bottom: var(--space-2);
+}
+
+.step-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ===== Features ===== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+}
+
+.feature-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    display: flex;
+    gap: var(--space-3);
+}
+
+.feature-icon {
+    font-size: 2.25rem;
+    flex-shrink: 0;
+}
+
+.feature-card div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.feature-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-brown);
+}
+
+.feature-card p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ===== Boxes ===== */
+.box-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.box-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition-base);
+}
+
+.box-card:hover {
+    transform: translateY(-4px);
+}
+
+.box-image-wrap {
+    height: 200px;
+    background: var(--color-cream-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.box-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(135deg, #FDE68A, #EA580C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.box-content {
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.box-content h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-brown);
+}
+
+.box-content p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.box-footer {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.box-price {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-amber-dark);
+}
+
+/* ===== Story ===== */
+.story-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+}
+
+.story-copy h2 {
+    margin-bottom: var(--space-3);
+}
+
+.story-copy p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-3);
+}
+
+.story-visual {
+    position: relative;
+}
+
+.story-image-wrap {
+    width: 100%;
+    height: 420px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 60px var(--color-shadow-strong);
+    border: 4px solid var(--color-white);
+    background: var(--color-cream-dark);
+    position: relative;
+}
+
+.story-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 140px;
+    background: linear-gradient(to right, #5D4037, #4E342E, #5D4037);
+    border-radius: 20px 20px 10px 10px;
+}
+
+.tree-canopy {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 220px;
+    background: radial-gradient(circle at 50% 40%, #4CAF50, #2E7D32, #1B5E20);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    filter: drop-shadow(0 8px 20px rgba(27, 94, 32, 0.3));
+}
+
+.story-mango {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, #FB923C, #EA580C);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: inset -2px -2px 8px rgba(0,0,0,0.15);
+}
+
+.story-mango.big {
+    width: 90px;
+    height: 110px;
+    top: 150px;
+    left: 70px;
+    transform: rotate(-15deg);
+}
+
+.story-mango.medium {
+    width: 60px;
+    height: 75px;
+    top: 220px;
+    left: 170px;
+    transform: rotate(10deg);
+}
+
+.story-mango.small {
+    width: 45px;
+    height: 55px;
+    top: 120px;
+    right: 90px;
+    transform: rotate(-25deg);
+}
+
+/* ===== Reviews ===== */
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.review-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FDE68A, #F59E0B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.review-info h4 {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-brown);
+}
+
+.review-info span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.review-stars {
+    color: var(--color-amber-dark);
+    font-size: 1rem;
+    margin-left: auto;
+}
+
+.review-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+/* ===== FAQ ===== */
+.faq-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.faq-item {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 1.25rem var(--space-4);
+    background: transparent;
+    border: none;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-brown);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background var(--transition-fast);
+}
+
+.faq-question:hover {
+    background: var(--color-cream-dark);
+}
+
+.faq-question .faq-toggle {
+    font-size: 1.25rem;
+    color: var(--color-amber-dark);
+    transition: transform var(--transition-base);
+}
+
+.faq-question.expanded .faq-toggle {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    transition: max-height var(--transition-base), padding var(--transition-base);
+}
+
+.faq-item.expanded .faq-answer {
+    padding: 0 var(--space-4) 1.25rem;
+    max-height: 400px;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: var(--color-brown);
+    color: var(--color-cream);
+    padding: var(--space-8) 0 var(--space-4);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+}
+
+.footer-brand .logo-name {
+    color: var(--color-cream);
+}
+
+.footer-brand .logo-tag {
+    color: var(--color-amber);
+}
+
+.footer-note {
+    color: #C9B49A;
+    font-size: 0.9rem;
+    margin-top: var(--space-2);
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.footer-contact h4,
+.footer-links h4 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-cream);
+    margin-bottom: var(--space-3);
+}
+
+.footer-contact p {
+    color: #D6C7B4;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+}
+
+.footer-contact a {
+    color: #E2D0B0;
+    transition: color var(--transition-fast);
+}
+
+.footer-contact a:hover {
+    color: var(--color-amber);
+}
+
+.socials {
+    margin-top: var(--space-3);
+    display: flex;
+    gap: var(--space-2);
+}
+
+.socials a {
+    font-size: 1.4rem;
+    color: var(--color-cream);
+}
+
+.socials a:hover {
+    color: var(--color-amber);
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-links a {
+    color: #D6C7B4;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--color-amber);
+}
+
+.footer-bottom {
+    border-top: 1px solid #5A4437;
+    padding-top: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.footer-bottom p {
+    color: #C9B49A;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ===== Sticky CTA ===== */
+.sticky-cta {
+    position: fixed;
+    bottom: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-amber);
+    color: var(--color-white);
+    padding: 0.95rem 2rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 10px 25px rgba(242, 165, 22, 0.4);
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.sticky-cta:hover {
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 14px 30px rgba(242, 165, 22, 0.55);
+}
+
+.sticky-icon {
+    font-size: 1.25rem;
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 640px) {
+    .hero-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-8);
+    }
+
+    .story-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-menu {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .btn-menu {
+        display: none;
+    }
+
+    .header-actions {
+        gap: var(--space-3);
+    }
+
+    .footer-inner {
+        grid-template-columns: 1.5fr 1fr 1fr;
+    }
+}
+
+@media (max-width: 639px) {
+    .hero-image-wrap {
+        height: 340px;
+    }
+
+    .story-image-wrap {
+        height: 340px;
+    }
+
+    .step-card,
+    .feature-card {
+        padding: var(--space-3);
+    }
+
+    .feature-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Skip to content for accessibility -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo" aria-label="R.K Farms home">
+                <div class="logo-mark">🥭</div>
+                <div class="logo-text">
+                    <div class="logo-name">R.K Farms</div>
+                    <div class="logo-tag">Fresh Mangoes</div>
+                </div>
+            </div>
+
+            <nav id="main-nav">
+                <ul class="nav-list" role="menubar">
+                    <li role="none"><a href="#varieties" role="menuitem">Varieties</a></li>
+                    <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
+                    <li role="none"><a href="#boxes" role="menuitem">Boxes</a></li>
+                    <li role="none"><a href="#story" role="menuitem">Our Story</a></li>
+                    <li role="none"><a href="#reviews" role="menuitem">Reviews</a></li>
+                    <li role="none"><a href="#faq" role="menuitem">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:+91-97904571962" class="btn-call small">Call to Order</a>
+                <button class="btn-menu" id="btn-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="mobile-menu-overlay hidden" id="mobile-menu">
+            <div class="mobile-menu-panel">
+                <button class="btn-close" id="btn-close-menu" aria-label="Close menu">✕</button>
+                <ul class="mobile-nav-list">
+                    <li><a href="#varieties">Varieties</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#boxes">Boxes</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="tel:+91-97904571962" class="mobile-call">Call to Order +91-97904571962</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="hero-kicker">Fresh from R.K Farms</span>
+                <h1>Sun-Kissed Mangoes,<br>Hand-Picked Daily</h1>
+                <p class="hero-lede">Organic mangoes grown with care at R.K Farms, harvested at peak sweetness, and delivered straight to your doorstep. Order by phone or WhatsApp.</p>
+
+                <div class="hero-cta">
+                    <a href="tel:+91-97904571962" class="btn-primary btn-call-hero">Call to Order <span>+91-97904571962</span></a>
+                    <a href="#varieties" class="btn-outline">Browse Varieties →</a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span class="trust-icon">🌿</span>
+                        <span class="trust-text">100% Organic</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">⚡</span>
+                        <span class="trust-text">Express Delivery</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span class="trust-text">Sweetness Guarantee</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-wrap">
+                    <div class="hero-image" aria-label="Fresh Alphonso mangoes in a wooden crate">
+                        <div class="mango-fruit large"></div>
+                        <div class="mango-fruit medium"></div>
+                        <div class="mango-fruit small"></div>
+                        <div class="mango-leaf top"></div>
+                        <div class="mango-leaf right"></div>
+                        <div class="mango-leaf bottom"></div>
+                    </div>
+                </div>
+                <div class="hero-badge">
+                    <span class="badge-text">Harvested This Morning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main">
+
+    <!-- Signature Varieties -->
+    <section id="varieties" class="section varieties-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-kicker">Our Varieties</span>
+                <h2 class="section-title">Signature Mangoes</h2>
+                <p class="section-desc">Each variety hand-selected for flavor, aroma, and texture. All grown without synthetic pesticides.</p>
+            </div>
+
+            <div class="variety-grid" id="variety-grid">
+                <!-- Varieties injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section steps-section bg-alt">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-kicker">Simple Ordering</span>
+                <h2 class="section-title">How It Works</h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Choose Your Variety</h3>
+                    <p>Browse our mango varieties and pick the ones you love.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Call or Message</h3>
+                    <p>Call us or send a WhatsApp with your order and delivery address.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Delivered Fresh</h3>
+                    <p>We hand-pack and deliver your mangoes straight to your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="section features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">Orchard Fresh</h3>
+                    <p>Picked at peak ripeness and packed the same day for maximum flavor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3 class="feature-title">Direct from Farm</h3>
+                    <p>No middlemen. Order straight from R.K Farms and taste the difference.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Express Delivery</h3>
+                    <p>Nationwide delivery with insulated packaging to keep mangoes fresh.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍯</div>
+                    <h3 class="feature-title">Sweetness Guarantee</h3>
+                    <p>Not sweet? We'll make it right. Your satisfaction is our promise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Boxes -->
+    <section id="boxes" class="section boxes-section bg-alt">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-kicker">Gift &amp; Share</span>
+                <h2 class="section-title">Seasonal Boxes</h2>
+                <p class="section-desc">Curated boxes perfect for gifting or sharing with family.</p>
+            </div>
+
+            <div class="box-grid" id="box-grid">
+                <!-- Boxes injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section id="story" class="section story-section">
+        <div class="container story-inner">
+            <div class="story-copy">
+                <span class="section-kicker">Our Story</span>
+                <h2 class="section-title">R.K Farms — Three Generations of Mango Care</h2>
+                <p>Our family has tended this grove since 1952. What began with a single sapling planted by our grandfather has grown into a thriving orchard of over 500 trees.</p>
+                <p>We believe great mangoes aren't rushed. They're nurtured through season after season, harvested by hand when the sugar is right, and delivered to you while the morning dew is still on the skin.</p>
+                <a href="tel:+91-97904571962" class="btn-outline">Place Your Order →</a>
+            </div>
+            <div class="story-visual">
+                <div class="story-image-wrap">
+                    <div class="story-image" aria-label="Family standing in mango orchard">
+                        <div class="tree-trunk"></div>
+                        <div class="tree-canopy"></div>
+                        <div class="story-mango big"></div>
+                        <div class="story-mango medium"></div>
+                        <div class="story-mango small"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="section reviews-section bg-alt">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-kicker">What Our Customers Say</span>
+                <h2 class="section-title">Loved by Families</h2>
+            </div>
+
+            <div class="review-grid" id="review-grid">
+                <!-- Reviews injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq-section">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-kicker">Questions?</span>
+                <h2 class="section-title">Frequently Asked</h2>
+            </div>
+
+            <div class="faq-list" id="faq-list">
+                <!-- FAQ items injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="logo-mark">🥭</div>
+                <div class="logo-text">
+                    <div class="logo-name">R.K Farms</div>
+                    <div class="logo-tag">Fresh Mangoes</div>
+                </div>
+                <p class="footer-note">Hand-picked organic mangoes, delivered fresh to your door.</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4 class="footer-heading">Get in Touch</h4>
+                <p><a href="tel:+91-97904571962">+91-97904571962</a></p>
+                <p><a href="mailto:orders@rkfarms.com">orders@rkfarms.com</a></p>
+                <p>123 Grove Road, Mango Valley, MV 45678</p>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="WhatsApp">💬</a>
+                    <a href="#" aria-label="Facebook">👍</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul>
+                    <li><a href="#varieties">Varieties</a></li>
+                    <li><a href="#boxes">Boxes</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 R.K Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA (mobile) -->
+    <a href="tel:+91-97904571962" class="sticky-cta" id="sticky-cta">
+        <span class="sticky-icon">📞</span>
+        <span class="sticky-text">Call to Order</span>
+    </a>
+
+    <script>
+(function () {
+    "use strict";
+
+    // ===== Data =====
+    const VARIETIES = [
+        {
+            id: "alphonso",
+            name: "Alphonso (Hapus)",
+            badge: "King of Mangoes",
+            price: "$28 / box",
+            desc: "Rich, saffron-colored pulp with an intense aroma and honeyed sweetness. India's most prized mango.",
+            fruit: "🥭",
+        },
+        {
+            id: "kesar",
+            name: "Kesar",
+            badge: "Queen of Mangoes",
+            price: "$24 / box",
+            desc: "Deep orange flesh with a distinct saffron hue and a balanced sweet-tart flavor. Perfect for aamras.",
+            fruit: "🥭",
+        },
+        {
+            id: "dasheri",
+            name: "Dasheri",
+            badge: "Classic Sweet",
+            price: "$22 / box",
+            desc: "Fiberless, juicy pulp with a delicate floral aroma. A beloved north Indian table mango.",
+            fruit: "🥭",
+        },
+        {
+            id: "langra",
+            name: "Langra",
+            badge: "Tangy & Juicy",
+            price: "$22 / box",
+            desc: "Green-skinned even when ripe, with bright tangy-sweet flesh and excellent juice content.",
+            fruit: "🥭",
+        },
+        {
+            id: "chausa",
+            name: "Chausa",
+            badge: "Pulp Favorite",
+            price: "$26 / box",
+            desc: "Soft, succulent pulp that melts in the mouth. Ideal for shakes, smoothies, and desserts.",
+            fruit: "🥭",
+        },
+        {
+            id: "totapuri",
+            name: "Totapuri",
+            badge: "Cooking & Pickle",
+            price: "$18 / box",
+            desc: "Firm flesh with mild sweetness and a slight tang — the go-to for pickles and cooking.",
+            fruit: "🥭",
+        },
+    ];
+
+    const BOXES = [
+        {
+            id: "family",
+            name: "Family Box",
+            desc: "A generous mix of our best varieties for the whole household. 5 kg.",
+            price: "$42",
+            fruit: "🥭",
+        },
+        {
+            id: "gourmet",
+            name: "Gourmet Box",
+            desc: "Premium Alphonso and Kesar, gift-wrapped for special occasions. 3 kg.",
+            price: "$58",
+            fruit: "🥭",
+        },
+        {
+            id: "tasting",
+            name: "Tasting Box",
+            desc: "Small sampler of four varieties so you can discover your favorite. 2 kg.",
+            price: "$32",
+            fruit: "🥭",
+        },
+    ];
+
+    const REVIEWS = [
+        {
+            name: "Meera S.",
+            role: "Mumbai, India",
+            text: "The Alphonso arrived in perfect condition — sweet, fragrant, and exactly as described. Best mangoes I've had in years.",
+            stars: 5,
+            avatar: "M",
+        },
+        {
+            name: "Rajiv P.",
+            role: "Dubai, UAE",
+            text: "Express delivery kept them fresh across borders. The Kesar made the most amazing aamras our family has ever tasted.",
+            stars: 5,
+            avatar: "R",
+        },
+        {
+            name: "Anita L.",
+            role: "London, UK",
+            text: "Ordered the Family Box for my parents' anniversary. They loved every bit. Will definitely order again.",
+            stars: 5,
+            avatar: "A",
+        },
+    ];
+
+    const FAQS = [
+        {
+            q: "Do you deliver nationwide?",
+            a: "Yes. We ship to all major cities with insulated, temperature-controlled packaging so your mangoes arrive fresh.",
+        },
+        {
+            q: "Are the mangoes organic?",
+            a: "Absolutely. All our mangoes are grown without synthetic pesticides or fertilizers, straight from our family grove.",
+        },
+        {
+            q: "How do I place an order?",
+            a: "Call us at +91-97904571962 or message us on WhatsApp with your variety, quantity, and delivery address. We'll confirm right away.",
+        },
+        {
+            q: "When is harvest season?",
+            a: "Our main season runs from February through July, with peak availability March to June depending on the variety.",
+        },
+        {
+            q: "What if I'm not satisfied?",
+            a: "We stand by our sweetness guarantee. If you're not happy, contact us within 24 hours of delivery and we'll make it right.",
+        },
+    ];
+
+    // ===== Rendering =====
+    function renderVarieties() {
+        const grid = document.getElementById("variety-grid");
+        if (!grid) return;
+
+        grid.innerHTML = VARIETIES.map((v) => `
+            <article class="variety-card">
+                <span class="variety-badge">${v.badge}</span>
+                <div class="variety-image-wrap">
+                    <div class="variety-image" aria-hidden="true">${v.fruit}</div>
+                </div>
+                <div class="variety-content">
+                    <h3>${v.name}</h3>
+                    <p>${v.desc}</p>
+                    <div class="variety-price">${v.price}</div>
+                    <a href="tel:+91-97904571962" class="btn btn-outline variety-order">Order ${v.name}</a>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    function renderBoxes() {
+        const grid = document.getElementById("box-grid");
+        if (!grid) return;
+
+        grid.innerHTML = BOXES.map((b) => `
+            <article class="box-card">
+                <div class="box-image-wrap">
+                    <div class="box-image" aria-hidden="true">${b.fruit}</div>
+                </div>
+                <div class="box-content">
+                    <h3>${b.name}</h3>
+                    <p>${b.desc}</p>
+                    <div class="box-price">${b.price}</div>
+                </div>
+                <div class="box-footer">
+                    <span class="box-weight">${b.desc.match(/\d+\s*kg/)?.[0] || ""}</span>
+                    <a href="tel:+91-97904571962" class="btn btn-outline">Order</a>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    function renderReviews() {
+        const grid = document.getElementById("review-grid");
+        if (!grid) return;
+
+        grid.innerHTML = REVIEWS.map((r) => `
+            <article class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar" aria-hidden="true">${r.avatar}</div>
+                    <div class="review-info">
+                        <h4>${r.name}</h4>
+                        <span>${r.role}</span>
+                    </div>
+                    <span class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+                </div>
+                <p>“${r.text}”</p>
+            </article>
+        `).join("");
+    }
+
+    function renderFAQs() {
+        const list = document.getElementById("faq-list");
+        if (!list) return;
+
+        list.innerHTML = FAQS.map((f, index) => `
+            <div class="faq-item" id="faq-${index}">
+                <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-${index}">
+                    <span>${f.q}</span>
+                    <span class="faq-toggle">+</span>
+                </button>
+                <div class="faq-answer" id="faq-answer-${index}" hidden>${f.a}</div>
+            </div>
+        `).join("");
+    }
+
+    // ===== Mobile Menu =====
+    function initMobileMenu() {
+        const btnMenu = document.getElementById("btn-menu");
+        const btnClose = document.getElementById("btn-close-menu");
+        const overlay = document.getElementById("mobile-menu");
+
+        if (!btnMenu || !btnClose || !overlay) return;
+
+        function openMenu() {
+            overlay.classList.add("visible");
+            btnMenu.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeMenu() {
+            overlay.classList.remove("visible");
+            btnMenu.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+        }
+
+        btnMenu.addEventListener("click", openMenu);
+        btnClose.addEventListener("click", closeMenu);
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) closeMenu();
+        });
+
+        // Close on escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && overlay.classList.contains("visible")) closeMenu();
+        });
+    }
+
+    // ===== FAQ Accordion =====
+    function initFAQ() {
+        const list = document.getElementById("faq-list");
+        if (!list) return;
+
+        list.addEventListener("click", (e) => {
+            const btn = e.target.closest(".faq-question");
+            if (!btn) return;
+
+            const item = btn.closest(".faq-item");
+            const answer = btn.nextElementSibling;
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+
+            // Close all others
+            list.querySelectorAll(".faq-item").forEach((other) => {
+                other.classList.remove("expanded");
+                const otherBtn = other.querySelector(".faq-question");
+                const otherAns = other.querySelector(".faq-answer");
+                if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+                if (otherAns) {
+                    otherAns.hidden = true;
+                    otherAns.style.maxHeight = "0";
+                    otherAns.style.padding = "0";
+                }
+            });
+
+            // Toggle clicked
+            if (!expanded) {
+                item.classList.add("expanded");
+                btn.setAttribute("aria-expanded", "true");
+                answer.hidden = false;
+                // Measure then animate
+                requestAnimationFrame(() => {
+                    answer.style.padding = "0 var(--space-4) 1.25rem";
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                });
+            } else {
+                item.classList.remove("expanded");
+                btn.setAttribute("aria-expanded", "false");
+                answer.style.maxHeight = "0";
+                answer.style.padding = "0";
+                setTimeout(() => { answer.hidden = true; }, 300);
+            }
+        });
+    }
+
+    // ===== Sticky CTA visibility =====
+    function initStickyCTA() {
+        const cta = document.getElementById("sticky-cta");
+        if (!cta) return;
+
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+
+        function update() {
+            if (window.scrollY > 400) {
+                cta.style.bottom = "1.5rem";
+                cta.style.opacity = "1";
+                cta.style.transform = "translateX(-50%)";
+            } else {
+                cta.style.bottom = "-100px";
+                cta.style.opacity = "0";
+            }
+            ticking = false;
+        }
+
+        window.addEventListener("scroll", () => {
+            lastScrollY = window.scrollY;
+            if (!ticking) {
+                window.requestAnimationFrame(update);
+                ticking = true;
+            }
+        });
+
+        update();
+    }
+
+    // ===== Header scroll effect =====
+    function initHeaderScroll() {
+        const header = document.getElementById("header");
+        if (!header) return;
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 60) {
+                header.style.padding = "0.6rem var(--space-3)";
+                header.style.background = "rgba(251, 246, 234, 0.98)";
+            } else {
+                header.style.padding = "0.9rem var(--space-3)";
+            }
+        });
+    }
+
+    // ===== Smooth anchor scroll offset for sticky header =====
+    function initAnchorScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener("click", (e) => {
+                const targetId = anchor.getAttribute("href");
+                if (targetId === "#") return;
+                const target = document.querySelector(targetId);
+                if (!target) return;
+
+                e.preventDefault();
+                const headerHeight = document.getElementById("header").offsetHeight;
+                const targetTop = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+
+                window.scrollTo({ top: targetTop, behavior: "smooth" });
+            });
+        });
+    }
+
+    // ===== Form-free tel link enhancement (click feedback) =====
+    function initTelLinks() {
+        document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+            link.addEventListener("click", () => {
+                // Visual feedback on tap
+                link.style.opacity = "0.7";
+                setTimeout(() => { link.style.opacity = "1"; }, 200);
+            });
+        });
+    }
+
+    // ===== Init =====
+    document.addEventListener("DOMContentLoaded", () => {
+        renderVarieties();
+        renderBoxes();
+        renderReviews();
+        renderFAQs();
+        initMobileMenu();
+        initFAQ();
+        initStickyCTA();
+        initHeaderScroll();
+        initAnchorScroll();
+        initTelLinks();
+    });
+})();
+    </script>
+</body>
+</html>
